@@ -34,29 +34,28 @@ int isfull(const Pila *p) {
 }
 
 int push(Pila *p,int x) {
-    if(!isempty(p) && !isfull(p)){
-        int i = 0;
-        while (i<p->count)
-        {
-            p->data[i+1] = p->data[i];
-            i++;
-        }
-        p->data[0] = x;
+    if(!isfull(p)){
+        p->data[p->count] = x;
+        p->count++;
+        return 1;
     }
     /* TODO: Inserire in cima se c e spazio. */
     return 0; /* TODO: sostituire con il risultato corretto */
 }
 
 int top(const Pila *p,int *x) {
-    (void)p;
-    (void)x;
-    /* TODO: Leggere il valore in cima senza modificarla. */
-    return 0; /* TODO: sostituire con il risultato corretto */
+    if(!isempty(p) && x !=NULL){
+        *x = p->data[p->count-1];
+        return 1;
+    }
+    return 0;
 }
 
 int pop(Pila *p,int *x) {
-    (void)p;
-    (void)x;
+    if(top(p,x)){
+        p->count--;
+        return 1;
+    }
     /* TODO: Rimuovere la cima aggiornando count. */
     return 0; /* TODO: sostituire con il risultato corretto */
 }

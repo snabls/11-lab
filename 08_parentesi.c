@@ -21,14 +21,70 @@ int pop(Pila *p,char *x) {
     return 1; 
 }
 int compatibili(char aperta,char chiusa) {
-    (void)aperta;
-    (void)chiusa;
+    if(aperta=='(' && chiusa==')'){
+        return 1;
+    } else if(aperta=='[' && chiusa==']'){
+        return 1;
+    } else if(aperta=='{' && chiusa=='}'){
+        return 1;
+    }
     /* TODO: Verificare che la coppia di parentesi aperta e chiusa sia corretta. */
     return 0; /* TODO: sostituire con il risultato corretto */
 }
 
 int bilanciata(const char *s) {
-    (void)s;
+    int i=0;
+    Pila *p;
+    char c;
+    init(p);
+    while (s[i]!='\0')
+    {
+        switch (s[i])
+        {
+            case '(':
+                push(p, s[i]);
+                break;
+            
+            case '[':
+                push(p, s[i]);
+                break;
+
+            case '{':
+                push(p, s[i]);
+                break;
+
+            case ')':
+                pop(p,&c);
+                if(!compatibili(c, s[i])){
+                    return 0;
+                }
+                break;
+
+            case ']':
+                pop(p,&c);
+                if(!compatibili(p->data[i], c)){
+                    return 0;
+                }
+                break;
+
+            case '}':
+                pop(p,&c);
+                if(!compatibili(p->data[i], c)){
+                    return 0;
+                }
+                break;
+            
+            default:
+                
+                break;
+        }
+        i++;
+    }
+
+    if(p->count==0){
+        return 1;
+    }
+    
     /* TODO: Scorrere la stringa: push delle aperture, pop e confronto delle chiusure; controllare la pila finale. */
     return 0; /* TODO: sostituire con il risultato corretto */
 }
